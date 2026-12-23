@@ -37,6 +37,7 @@ Get-IISSiteBinding | Where-Object { $_.State -like 'Started*' -and $_.Listening 
 | Function | Description |
 |----------|-------------|
 | `Get-IISSiteBinding` | One row per IIS site binding (state, protocol, IP, port, host header, listener actually open, application pool runtime/identity, root path). Reads `applicationHost.config`, no IIS PowerShell module required. |
+| `Get-IISApplication` | One row per IIS application with maximum detail: pool, runtime, identity, server-side files, bin DLLs, web.config settings, running worker process, ASP.NET loaded, last log write. Shows whether ASP.NET is really used. |
 
 ## Module Structure
 
@@ -46,6 +47,7 @@ PSSomeIISThings/
 ├── PSSomeIISThings.psm1
 └── functions/
     └── Site/
+        └── Get-IISApplication.ps1
         └── Get-IISSiteBinding.ps1
 ```
 
